@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailwind CSS Showcase</title>
+
+  <!-- Tailwind Play CDN (for learning/prototyping only, not production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom config: dark mode via class, custom colors, fonts, animations -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#eef2ff', 500: '#6366f1', 600: '#4f46e5', 900: '#312e81' },
+          },
+          fontFamily: { display: ['Georgia', 'serif'] },
+          keyframes: {
+            wiggle: { '0%,100%': { transform: 'rotate(-3deg)' }, '50%': { transform: 'rotate(3deg)' } },
+          },
+          animation: { wiggle: 'wiggle 1s ease-in-out infinite' },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom CSS using @apply (type="text/tailwindcss" is needed with the CDN) -->
+  <!-- <style type="text/tailwindcss">
+    @layer components {
+      .btn-primary {
+        @apply inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 font-semibold text-white
+               shadow transition hover:bg-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/40
+               active:scale-95;
+      }
+    }
+  </style> -->
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased dark:bg-slate-900 dark:text-slate-100">
+
+  <!-- ============ 1. NAVBAR: flex, sticky, backdrop blur, responsive ============ -->
+  <header class="sticky top-0 z-50 border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-700 dark:bg-slate-900/80">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <a href="#" class="font-display text-xl font-bold tracking-tight text-brand-600">TailwindDemo</a>
+
+      <!-- hidden on mobile, flex from md breakpoint up -->
+      <ul class="hidden items-center gap-6 text-sm font-medium md:flex">
+        <li><a href="#typography" class="hover:text-brand-500">Typography</a></li>
+        <li><a href="#layout" class="hover:text-brand-500">Layout</a></li>
+        <li><a href="#effects" class="hover:text-brand-500">Effects</a></li>
+        <li><a href="#forms" class="hover:text-brand-500">Forms</a></li>
+      </ul>
+
+      <button id="themeToggle" class="btn-primary">Toggle dark</button>
+    </nav>
+  </header>
+
+  <main class="mx-auto max-w-6xl space-y-16 px-4 py-10">
+
+    <!-- ============ 2. HERO: gradient, text gradient, responsive text ============ -->
+    <section class="rounded-3xl bg-gradient-to-br from-brand-600 via-purple-600 to-pink-500 p-8 text-center text-white shadow-2xl sm:p-14">
+      <h1 class="text-3xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
+        Build fast with
+        <span class="bg-gradient-to-r from-yellow-200 to-amber-400 bg-clip-text text-transparent">Tailwind CSS</span>
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-base text-white/80 sm:text-lg">
+        Utility classes for spacing, color, layout, effects, and more, all in your HTML.
+      </p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <a href="#" class="btn-primary bg-white text-brand-600 hover:bg-slate-100">Get started</a>
+        <a href="#" class="rounded-lg border-2 border-white/70 px-4 py-2 font-semibold transition hover:bg-white/10">Learn more</a>
+      </div>
+    </section>
+
+    <!-- ============ 3. TYPOGRAPHY ============ -->
+    <section id="typography" class="space-y-4">
+      <h2 class="border-l-4 border-brand-500 pl-3 text-2xl font-bold">Typography</h2>
+      <div class="grid gap-4 md:grid-cols-2">
+        <div class="space-y-2 rounded-xl bg-white p-6 shadow dark:bg-slate-800">
+          <p class="text-xs uppercase tracking-widest text-slate-500">Size and weight</p>
+          <p class="text-sm font-light">text-sm font-light</p>
+          <p class="text-base font-normal">text-base font-normal</p>
+          <p class="text-xl font-semibold">text-xl font-semibold</p>
+          <p class="text-3xl font-black">text-3xl font-black</p>
+        </div>
+        <div class="space-y-2 rounded-xl bg-white p-6 shadow dark:bg-slate-800">
+          <p class="text-xs uppercase tracking-widest text-slate-500">Style and decoration</p>
+          <p class="italic">italic text</p>
+          <p class="underline decoration-wavy decoration-pink-500 underline-offset-4">wavy underline</p>
+          <p class="line-through text-slate-400">line-through</p>
+          <p class="truncate">truncate: this long sentence gets cut off with an ellipsis when it overflows its container width</p>
+          <p class="line-clamp-2">line-clamp-2: This paragraph is clamped to two lines. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. LAYOUT: flex, grid, spacing, sizing ============ -->
+    <section id="layout" class="space-y-6">
+      <h2 class="border-l-4 border-brand-500 pl-3 text-2xl font-bold">Layout</h2>
+
+      <!-- Flexbox -->
+      <div class="rounded-xl bg-white p-6 shadow dark:bg-slate-800">
+        <p class="mb-3 text-sm font-semibold text-slate-500">Flexbox: justify-between, items-center, gap, grow</p>
+        <div class="flex items-center justify-between gap-4 rounded-lg bg-slate-100 p-4 dark:bg-slate-700">
+          <div class="h-10 w-10 shrink-0 rounded-full bg-brand-500"></div>
+          <div class="grow text-center">grow (fills the space)</div>
+          <div class="rounded bg-emerald-500 px-3 py-1 text-white">Badge</div>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div class="rounded-xl bg-white p-6 shadow dark:bg-slate-800">
+        <p class="mb-3 text-sm font-semibold text-slate-500">Grid: responsive columns (1 → 2 → 4), col-span</p>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-lg bg-rose-400 p-6 text-center text-white">1</div>
+          <div class="rounded-lg bg-amber-400 p-6 text-center text-white">2</div>
+          <div class="rounded-lg bg-emerald-400 p-6 text-center text-white">3</div>
+          <div class="rounded-lg bg-sky-400 p-6 text-center text-white">4</div>
+          <div class="rounded-lg bg-violet-500 p-6 text-center text-white sm:col-span-2">col-span-2</div>
+          <div class="rounded-lg bg-pink-500 p-6 text-center text-white sm:col-span-2">col-span-2</div>
+        </div>
+      </div>
+
+      <!-- Positioning -->
+      <div class="rounded-xl bg-white p-6 shadow dark:bg-slate-800">
+        <p class="mb-3 text-sm font-semibold text-slate-500">Positioning: relative / absolute / inset / z-index / aspect-ratio</p>
+        <div class="relative aspect-video overflow-hidden rounded-lg bg-gradient-to-tr from-sky-400 to-indigo-600">
+          <span class="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-bold text-indigo-600">NEW</span>
+          <span class="absolute bottom-3 right-3 text-sm text-white/90">bottom-3 right-3</span>
+          <div class="absolute inset-0 flex items-center justify-center text-2xl font-bold text-white">aspect-video</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. EFFECTS: shadow, ring, filters, transforms, transitions, animation ============ -->
+    <section id="effects" class="space-y-6">
+      <h2 class="border-l-4 border-brand-500 pl-3 text-2xl font-bold">Effects, Transitions &amp; Animation</h2>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- hover transform + shadow -->
+        <div class="rounded-xl bg-white p-6 text-center shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-2xl dark:bg-slate-800">
+          hover: lift + shadow
+        </div>
+
+        <!-- group hover -->
+        <div class="group rounded-xl bg-brand-600 p-6 text-center text-white">
+          <span class="inline-block transition group-hover:scale-125 group-hover:rotate-6">group-hover</span>
+        </div>
+
+        <!-- blur / grayscale filter -->
+        <div class="rounded-xl bg-gradient-to-r from-pink-400 to-orange-400 p-6 text-center font-bold text-white grayscale transition hover:grayscale-0">
+          grayscale → color
+        </div>
+
+        <!-- animations -->
+        <div class="flex items-center justify-center gap-4 rounded-xl bg-white p-6 shadow dark:bg-slate-800">
+          <span class="h-6 w-6 animate-spin rounded-full border-4 border-brand-500 border-t-transparent"></span>
+          <span class="h-6 w-6 animate-bounce rounded-full bg-emerald-500"></span>
+          <span class="relative flex h-6 w-6">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-75"></span>
+            <span class="relative inline-flex h-6 w-6 rounded-full bg-rose-500"></span>
+          </span>
+          <span class="animate-wiggle text-2xl">💖</span>
+        </div>
+      </div>
+
+      <!-- Card with image-like header, ring and dark variant -->
+      <article class="mx-auto max-w-sm overflow-hidden rounded-2xl bg-white shadow-lg ring-1 ring-slate-200 dark:bg-slate-800 dark:ring-slate-700">
+        <div class="h-40 bg-[url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800')] bg-cover bg-center"></div>
+        <div class="space-y-3 p-5">
+          <span class="inline-block rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600">Java</span>
+          <h3 class="text-lg font-bold">Spring Boot Microservices</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            Arbitrary values like <code class="rounded bg-slate-100 px-1 dark:bg-slate-700">bg-[url(...)]</code>,
+            <code class="rounded bg-slate-100 px-1 dark:bg-slate-700">w-[320px]</code> and
+            <code class="rounded bg-slate-100 px-1 dark:bg-slate-700">text-[#ff5722]</code> work too.
+          </p>
+          <button class="btn-primary w-full justify-center">Read more</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ============ 6. FORMS: focus, peer, disabled, placeholder, checkbox ============ -->
+    <section id="forms" class="space-y-4">
+      <h2 class="border-l-4 border-brand-500 pl-3 text-2xl font-bold">Forms &amp; States</h2>
+
+      <form class="mx-auto max-w-md space-y-4 rounded-2xl bg-white p-6 shadow dark:bg-slate-800">
+        <div>
+          <label for="email" class="mb-1 block text-sm font-medium">Email</label>
+          <input id="email" type="email" required placeholder="you@example.com"
+            class="peer w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 placeholder:text-slate-400
+                   focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/40
+                   invalid:border-red-500 dark:border-slate-600" />
+          <!-- peer-invalid: shows only when the email input is invalid -->
+          <p class="mt-1 hidden text-xs text-red-500 peer-[:not(:placeholder-shown):invalid]:block">Please enter a valid email.</p>
+        </div>
+
+        <div>
+          <label for="role" class="mb-1 block text-sm font-medium">Role</label>
+          <select id="role" class="w-full rounded-lg border border-slate-300 bg-transparent px-3 py-2 focus:ring-2 focus:ring-brand-500/40 dark:border-slate-600">
+            <option>Java Developer</option>
+            <option>Full Stack Developer</option>
+          </select>
+        </div>
+
+        <label class="flex cursor-pointer items-center gap-2 text-sm">
+          <input type="checkbox" class="h-4 w-4 rounded border-slate-300 accent-brand-600" />
+          I agree to the terms
+        </label>
+
+        <button type="submit" class="btn-primary w-full justify-center disabled:cursor-not-allowed disabled:opacity-50">Submit</button>
+        <button type="button" disabled class="btn-primary w-full justify-center disabled:cursor-not-allowed disabled:opacity-50">Disabled</button>
+      </form>
+    </section>
+
+    <!-- ============ 7. TABLE + list utilities (divide, odd/even, first/last) ============ -->
+    <section class="space-y-4">
+      <h2 class="border-l-4 border-brand-500 pl-3 text-2xl font-bold">Table &amp; Lists</h2>
+      <div class="overflow-x-auto rounded-xl shadow">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-brand-600 text-white">
+            <tr>
+              <th class="px-4 py-3">Skill</th>
+              <th class="px-4 py-3">Level</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+            <tr class="odd:bg-white even:bg-slate-50 dark:odd:bg-slate-800 dark:even:bg-slate-800/60"><td class="px-4 py-3">Java</td><td class="px-4 py-3">Strong</td></tr>
+            <tr class="odd:bg-white even:bg-slate-50 dark:odd:bg-slate-800 dark:even:bg-slate-800/60"><td class="px-4 py-3">Spring Boot</td><td class="px-4 py-3">Strong</td></tr>
+            <tr class="odd:bg-white even:bg-slate-50 dark:odd:bg-slate-800 dark:even:bg-slate-800/60"><td class="px-4 py-3">Kafka</td><td class="px-4 py-3">Good</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 py-8 text-center text-sm text-slate-500 dark:border-slate-700">
+    Built with Tailwind CSS 🎨
+  </footer>
+
+  <!-- Dark mode toggle (adds/removes the "dark" class on <html>) -->
+  <script>
+    const root = document.documentElement;
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      root.classList.toggle('dark');
+    });
+  </script>
+</body>
+</html>
