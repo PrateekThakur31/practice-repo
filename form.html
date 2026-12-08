@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Authentication</title>
+</head>
+
+<body style="font-family: Arial;
+             background-color: #eaf2f8;
+             padding: 30px;">
+
+    <div style="width: 400px;
+                margin: auto;
+                background: white;
+                padding: 25px;
+                border-radius: 10px;">
+
+        <h2 style="text-align: center;
+                   color: navy;">
+            User Authentication
+        </h2>
+
+        <form>
+
+            <label>Full Name:</label><br>
+            <input type="text"
+                   required
+                   pattern="[A-Za-z ]{3,}"
+                   placeholder="Enter full name"
+                   style="width: 95%; padding: 10px;">
+            <br><br>
+
+            <label>Phone Number:</label><br>
+            <input type="tel"
+                   required
+                   pattern="[6-9][0-9]{9}"
+                   maxlength="10"
+                   placeholder="Enter 10 digit number"
+                   style="width: 95%; padding: 10px;">
+            <br><br>
+
+            <label>Aadhaar Number:</label><br>
+            <input type="text"
+                   required
+                   pattern="[0-9]{12}"
+                   maxlength="12"
+                   placeholder="Enter 12 digit Aadhaar"
+                   style="width: 95%; padding: 10px;">
+            <br><br>
+
+            <label>4 Digit OTP:</label><br>
+            <input type="text"
+                   required
+                   pattern="[0-9]{4}"
+                   maxlength="4"
+                   placeholder="Enter OTP"
+                   style="width: 95%; padding: 10px;">
+            <br><br>
+
+            <input type="checkbox"
+                   required
+                   checked>
+
+            I accept Terms and Conditions
+
+            <br><br>
+
+            <button type="submit"
+                    style="width: 100%;
+                           padding: 12px;
+                           background-color: green;
+                           color: white;
+                           border: none;">
+                Submit
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
