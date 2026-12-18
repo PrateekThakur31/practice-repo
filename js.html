@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Javascript Boxes</title>
+</head>
+<body>
+
+<div>
+    <h2>Alert , Confirm & Prompt Box</h2>
+
+<button onclick="showalert()">Alert </button>
+
+<button onclick="showconfirm()">Confirm </button>
+
+<button onclick="showprompt()">Prompt </button>
+
+</div>
+
+<div>
+ <form onsubmit="return validateForm()">
+
+   <label>Name:</label>
+    <input type="text" id="name">
+    <br><br>
+
+    <label>Email:</label>
+    <input type="text" id="email">
+    <br><br>
+
+    <label>Age:</label>
+    <input type="number" id="age">
+    <br><br>
+
+    <label>Password:</label>
+    <input type="password" id="pass">
+    <br><br>
+
+    <input type="submit" value="Register">
+    <input type="reset" value="Reset">
+
+ </form>
+
+</div>
+<script>
+function showalert() {
+    alert("Welcome To Javascript");
+
+}
+
+function showconfirm(){
+    choice=confirm("Do you want to continue ?")
+}
+
+function showprompt() {
+
+    prompt("Enter Your Full Name!");
+
+    alert("Welcome " + name);
+}
+    function validateForm() {
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let age = document.getElementById("age").value;
+    let pass = document.getElementById("pass").value;
+
+    if (name == "") {
+        alert("Please enter your name");
+        return false;
+    }
+
+    if (email == "" || !email.includes("@")) {
+        alert("Please enter a valid email");
+        return false;
+    }
+
+    if (age == "" || age < 18) {
+        alert("Age must be 18 or above");
+        return false;
+    }
+
+    if (pass.length < 6) {
+        alert("Password must contain at least 6 characters");
+        return false;
+    }
+
+    alert("Registration Successful!");
+    return true;
+}
+</script>
+
+</body>
+</html>
