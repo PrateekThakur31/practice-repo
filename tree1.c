@@ -46,7 +46,7 @@ int main(){
   n6->right=NULL;
 
   printf("Root Node: %d\n",root->data);
-  printf("Left Node: %d\n",n1->data);
+  printf("Left Node: %d\n",root->left->data);
   printf("Right Node:  %d\n",n2->data);
   printf("Sibling Node:  %d %d\n",n1->data,n2->data);
   printf("Leaf Node:  %d %d %d %d\n",n3->data ,n4->data,n5->data,n6->data);
