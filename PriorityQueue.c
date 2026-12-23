@@ -20,7 +20,7 @@ void enqueue() {
     printf("Enter value: ");
     scanf("%d", &value);
 
-    printf("Enter priority (smaller number = higher priority): ");
+    printf("Enter priority : ");
     scanf("%d", &priority);
 
     queue[count].data = value;
